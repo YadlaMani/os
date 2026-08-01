@@ -3,9 +3,10 @@ name = "os"
 version = "0.1.0"
 edition = "2024"
 
-
 [dependencies]
-bootloader = "0.9"
+bootloader = "0.9" # boots our kernel
+volatile = "0.2.6" # stops compiler optimizations on VGA memory
+spin = "0.5.2" # spinlock mutex without std
 
 #cargo build
 [profile.dev]
@@ -15,10 +16,11 @@ panic = "abort"# disable stack unwinding on panic
 [profile.release]
 panic = "abort"
 
-
-
 [[bin]]
 name = "os"
 test = false
 bench = false
 
+[dependencies.lazy_static]
+version = "1.0"
+features = ["spin_no_std"] # runtime static initialization without std
